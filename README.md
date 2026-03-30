@@ -1,6 +1,18 @@
 # Thermally Robust SMA Ankle Actuation — Analysis Scripts
 
-This repository provides a minimal dataset and three MATLAB scripts used to reproduce the paper figures and the quantitative metrics (tracking performance, cyclic consistency, and long-duration thermal endurance) for an agonist–antagonist SMA ankle actuation unit.
+This repository provides the experimental datasets and MATLAB scripts used to reproduce the results presented in the paper:
+
+**“Thermally Robust SMA Ankle Actuation”**
+Presented at the *Simposio CEA de Robótica, Bioingeniería, Visión por Computador y Automática Marina (RBVM 2026)*,
+Bilbao, Spain, June 10–12, 2026.
+
+The repository enables full reproducibility of the main experimental analyses:
+
+* Tracking performance under different mechanical pre-tension conditions
+* Cyclic consistency and inter-cycle dispersion
+* Long-duration thermal endurance under passive cooling
+
+All experiments were conducted on an agonist–antagonist SMA ankle actuation unit using a Hardware-in-the-Loop (HIL) setup.
 
 ---
 
@@ -18,17 +30,18 @@ This repository provides a minimal dataset and three MATLAB scripts used to repr
 ├── analyze_thermal_endurance.m
 ├── DATA_README.md
 └── LICENSE
-````
+```
 
 ---
 
 ## Requirements
 
 * **MATLAB**: R2020b+ (tested with **R2024a/R2024b**)
+
 * **Toolboxes**
 
-  * `analyze_thermal_endurance.m` requires **Statistics and Machine Learning Toolbox** (for `kmeans`).
-  * The other scripts use base MATLAB functions only.
+  * `analyze_thermal_endurance.m` requires **Statistics and Machine Learning Toolbox** (for `kmeans`)
+  * Other scripts use base MATLAB functions only
 
 ---
 
@@ -36,7 +49,7 @@ This repository provides a minimal dataset and three MATLAB scripts used to repr
 
 ### 1) Open MATLAB in the repository root
 
-Add scripts to the MATLAB path.
+Add the repository to the MATLAB path.
 
 ---
 
@@ -44,7 +57,7 @@ Add scripts to the MATLAB path.
 
 ### A) Tracking performance (two configurations)
 
-Edit the case selector inside the script:
+Edit inside the script:
 
 ```matlab
 cfg.case = "HIGH";    % or "RELAXED"
@@ -63,7 +76,9 @@ run("analyze_tracking_performance.m");
   * (a) reference vs measured angle
   * (b) tracking error
   * (c) PWM activity
-* Console metrics: **RMSE**, **MAE**, **max|e|**, **tail mean error**
+* Console metrics:
+
+  * **RMSE**, **MAE**, **max|e|**, **tail mean error**
 
 ---
 
@@ -77,9 +92,12 @@ run("analyze_cyclic_consistency.m");
 
 **Outputs**
 
-* Mean response over the normalized cycle with **±1σ** band
-* Optional **min–max envelope** plot (configurable)
-* Console metrics: **sigma_mean**, **sigma_max**, envelope peak-to-peak, RMSE/MAE summaries
+* Mean response over normalized cycle with **±1σ** band
+* Optional **min–max envelope** plot
+* Console metrics:
+
+  * **sigma_mean**, **sigma_max**, peak-to-peak envelope
+  * RMSE / MAE summaries
 
 ---
 
@@ -95,8 +113,12 @@ run("analyze_thermal_endurance.m");
 
 * Paper figure: long-duration tracking + PWM
 * Batch metrics figure (RMSE and bias per batch)
-* Optional debug plots (configurable)
-* Console metrics: global active-only **RMSE/MAE/MaxE** and trends (deg/h)
+* Optional debug plots
+* Console metrics:
+
+  * Global active-only **RMSE**, **MAE**, **MaxE**
+  * Batch-wise metrics (RMSE, MAE, MaxE, Bias, Tail)
+  * RMSE/Bias trends (deg/h)
 
 ---
 
@@ -114,36 +136,46 @@ Set to `true` to export vector PDFs:
 cfg.export.enable = true;
 ```
 
-Exports are saved in the **current working directory** using the configured filename inside each script.
+Exports are saved in the **current working directory**.
 
 ---
 
 ## Data format (important)
 
-All `.mat` files store Simulink timeseries-like structs with fields:
+All `.mat` files contain Simulink timeseries-like structs:
 
 * `.time`
 * `.signals.values`
 
-Required variable names:
+Required variables:
 
-* `real_pos` (measured angle, deg)
-* `ref_pos` (reference angle, deg)
-* `pwm_flexor1` (PWM duty, %, flexor)
-* `pwm_extensor1` (PWM duty, %, extensor)
+* `real_pos` — measured ankle angle (**deg**)
+* `ref_pos` — reference ankle angle (**deg**)
+* `pwm_flexor1` — flexor PWM duty (**%**)
+* `pwm_extensor1` — extensor PWM duty (**%**)
 
-See **DATA_README.md** for the script-to-file mapping and dataset details.
+See **DATA_README.md** for full dataset description and script mapping.
 
 ---
 
 ## Reproducibility notes
 
-* Script 1 computes metrics on interpolated signals (configurable plotting step).
-* Script 3 computes metrics on full-rate data; downsampling is used **only for plotting**.
-* Batch detection is automatic, using reference peak-to-peak + PWM features (k-means), with smoothing and duration constraints.
+* Script 1 computes metrics on interpolated signals (plotting-oriented)
+* Script 3 computes metrics on full-resolution data (downsampling used only for visualization)
+* Batch detection is automatic using reference amplitude and PWM features (k-means clustering with smoothing and duration constraints)
+
+---
+
+## Citation
+
+If you use this dataset or code, please cite:
+
+**“Thermally Robust SMA Ankle Actuation”**, RBVM 2026.
+DOI: *(to be updated after Zenodo publication)*
 
 ---
 
 ## License
+This work is licensed under CC BY-NC-SA 4.0.
 
-Released under the **MIT License**. See `LICENSE`.
+See `LICENSE` for details.
